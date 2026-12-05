@@ -166,7 +166,7 @@ checkForPickup:
     ret
 
 ItemsSpriteData:
-    db   $26, $0D
-    db   $1E, $0C
-    db   $4A, $0F
+    db   $A6, $05
+    db   $9E, $04
+    db   $9E, $0F
     """, 0x7F14), fill_nop=True)
