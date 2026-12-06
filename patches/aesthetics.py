@@ -146,10 +146,17 @@ def patchGraphics(rom, graphics_data):
                 if info.get("type") == "photo":
                     rom.banks[info["tilemap"] >> 14][info["tilemap"] & 0x3FFF:(info["tilemap"] & 0x3FFF) + len(tile_map)] = tile_map
                     photo_index = (info["tilemap"] - (0x28 * 0x4000 + 0x1550)) // 720
-                    addr = rom.banks[0x3D][0x2534 + photo_index * 2:0x2534 + photo_index * 2 + 2]
-                    addr = addr[0] | (addr[1] << 8)
-                    if addr != 0 and photo_index not in {4, 10}:
-                        rom.banks[0x3D][addr-0x4000:addr-0x4000+len(tile_map)] = tile_map
+                    match photo_index:
+                        case 5: # photo shown after grandpa scene
+                            rom.banks[0x3D][0x0BE4:0x0BE4+len(tile_map)] = tile_map
+                        case 6: # photo shown after bowwow scene
+                            rom.banks[0x3D][0x1184:0x1184+len(tile_map)] = tile_map
+                        case 8: # photo shown after fishermen scene
+                            rom.banks[0x3D][0x1454:0x1454+len(tile_map)] = tile_map
+                        case 9: # photo shown after zora scene
+                            rom.banks[0x3D][0x1724:0x1724+len(tile_map)] = tile_map
+                        case 11: # photo shown after the ghost scene
+                            rom.banks[0x3D][0x1F94:0x1F94+len(tile_map)] = tile_map
                 if info.get("type") == "bg":
                     be = BackgroundEditor(rom, info["bg"])
                     for y in range(18):
