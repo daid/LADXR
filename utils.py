@@ -216,7 +216,7 @@ def randomOrdinal(min: int, max: int, rnd: random.Random) -> str:
 
 
 def randomNumber(min: int, max: int, rnd: random.Random) -> str:
-	return str(random.randrange(min, max))
+	return str(rnd.randrange(min, max))
 
 def setReplacementName(key: str, value: str) -> None:
     _NAMES[key] = value
