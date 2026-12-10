@@ -528,7 +528,7 @@ def getMarinStartingText(rnd: random.Random):
     return formatText(line)
 
 def reduceMessageLengths(rom, rnd):
-    # Into text from Marin. Got to go fast, so less text. (This intro text is very long)
+    # Intro text from Marin. Got to go fast, so less text. (This intro text is very long)
     rom.texts[0x01] = getMarinStartingText(rnd)
 
     # Reduce length of a bunch of common texts
