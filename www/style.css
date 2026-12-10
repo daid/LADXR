@@ -21,7 +21,7 @@
     box-sizing: border-box;
 }
 .inputcontainer input {
-    height: 39px;
+    height: 100%;
     margin: 0px;
 }
 .inputcontainer select {
