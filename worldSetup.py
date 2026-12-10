@@ -80,6 +80,9 @@ class WorldSetup:
             self.entrance_mapping.update({"d%d:inside" % (n): "d%d" % (n) for n in range(9)})
             return
         
+        # In Archipelago, we also catch errors raised for unfillable layouts here, which
+        # tends to be the only issue outside of a bad plando. Since that is being handled
+        # at a higher level in LADXR, these retries could potentially just be removed.
         MAX_RETRIES = 5
         retries = 0
         done = False
