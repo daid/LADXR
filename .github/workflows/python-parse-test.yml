@@ -34,15 +34,15 @@ jobs:
     - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s owlstatues=dungeon --output /dev/null
     - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s owlstatues=overworld --output /dev/null
     - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s owlstatues=both --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s randomstartlocation=1 --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s dungeonshuffle=1 --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=simple --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=split --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=mixed --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=wild --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=chaos --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=insane --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=madness --output /dev/null
-    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=madness -s shufflejunk=1 -s shuffleannoying=1 -s shufflewater=1 --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s randomstartlocation=limited --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s dungeonshuffle=limited --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s shufflebasic=limited --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s shufflebasic=limited -s shuffleconnectors=limited --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s shufflebasic=global -s shuffleconnectors=global --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=wild -s shufflebasic=global -s shuffleconnectors=global --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=chaos -s shufflebasic=global -s shuffleconnectors=global --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=insane -s shufflebasic=global -s shuffleconnectors=global --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=madness -s shufflebasic=global -s shuffleconnectors=global --output /dev/null
+    - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s entranceshuffle=madness -s shufflebasic=global -s shuffleconnectors=global -s shufflejunk=global -s shuffleannoying=global -s shufflewater=global --output /dev/null
     - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s boss=random --output /dev/null
     - run: python3 main.py SKIP_ROM_GENERATION --timeout 120 -s miniboss=random --output /dev/null
