@@ -196,8 +196,11 @@ class Zone:
     """
     logic: "logic.main.Logic"
     locations: set[Location]
-    paths: dict[str, str]
+    paths: dict[str, set[str]] # indicates exits that can be reached from an entrance by traversing this zone.
 
+    # A zone is created from only one entrance, so usually an incomplete picture. After they are all created,
+    # any zones sharing a location set will be merged, and then any zones that are subsets of another will
+    # be subtracted from the larger set, at which point they are a complete representation.
     def __init__(self, logic: "logic.main.Logic", all_shuffled_entrances: set[str], initial_entrance: str):
         self.logic = logic
         self.locations = set()
@@ -321,7 +324,7 @@ class EntranceShuffler:
         world_setup.is_partial = True
         self.logic = logic.main.Logic(self.settings, world_setup=world_setup)
 
-        # set up zones while categorizing some entrances
+        # set up zones while categorizing some entrances that will need special handling
         has_path_to = set()
         possible_entrance_pairs = {}
         for en in self.logic.world.entrances.keys():
@@ -388,7 +391,7 @@ class EntranceShuffler:
                     exits -= set(self.entrance_pairs)
 
                 # if half of the unmapped exits in the pool have no path to them
-                # force one so we don't get stuck with a pair later
+                # force one so we don't get stuck trying to connect two of them later
                 if en != 'start_house:inside' and len((exits - mapped_exits) & self.no_path_to) * 2 >= len(exits):
                     exits &= self.no_path_to  
 
@@ -467,8 +470,9 @@ class EntranceShuffler:
 
         # In Archipelago, we calculate the item pool before this point and use it to test for a valid layout
         # by front filling a small handful of locations. In this case we can keep the EntranceShuffler and
-        # just rerun shuffle_
-        # In LADXR we're relying on randomizer.Randomizer to retry the whole world_setup if its unfillable.        
+        # just rerun shuffle_entrances.
+        # In LADXR we're relying on randomizer.Randomizer to retry the whole world_setup if its unfillable,
+        # so we can just not bother to test for that right now.     
         
         return self.entrance_mapping
 
