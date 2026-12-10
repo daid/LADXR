@@ -1,6 +1,7 @@
 import patches.enemies
 import logic.main
 from logic.location import Location
+from settings import Settings
 from utils import Error
 from locations.items import *
 from entranceInfo import ENTRANCE_INFO
