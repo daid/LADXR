@@ -20,6 +20,17 @@
     margin: 0px;
     box-sizing: border-box;
 }
+.inputcontainer input {
+    height: 100%;
+    margin: 0px;
+}
+.inputcontainer select {
+    max-width: 33%;
+    margin-left: auto;
+}
+.inputcontainer select#accessibility {
+    max-width: 100%;
+}
 .inputcontainer > :last-child {
     flex: 1 1 auto;
     background: #DDD;
