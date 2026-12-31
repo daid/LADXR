@@ -145,6 +145,18 @@ def convert_endscreen(input_filename, output_filename):
     img.save("test.png")
     open(output_filename, "wb").write(all_tile_data + all_attr_data + all_pal_data)
 
+def convert_endscreen2(input_filename, output_filename):
+    all_tile_data = open(input_filename + "_tiles.bin", "rb").read()
+    all_attr_data = open(input_filename + "_attributes.bin", "rb").read()
+    all_pal_data = open(input_filename + "_palettes.bin", "rb").read()
+    assert len(all_tile_data) == 5760
+    assert len(all_attr_data) == 360
+    assert len(all_pal_data) == 64
+    all_attr_data = bytearray(all_attr_data)
+    for n in range(256, 360):
+        all_attr_data[n] |= 0x08
+    open(output_filename, "wb").write(all_tile_data + all_attr_data + all_pal_data)
+
 def create_icon(input_filename, output_filename, rom_filename):
     import romTables
     rom = romTables.ROMWithTables(open("input.gbc", "rb"))
@@ -172,9 +184,12 @@ def main(mainargs=None):
     parser.add_argument('input_file', type=str)
     parser.add_argument('output_file', type=str)
     parser.add_argument('--endscreen', dest="endscreen", action="store_true", help="Convert image to cats.bin")
+    parser.add_argument('--endscreen2', dest="endscreen2", action="store_true", help="Convert .bin files from https://zlfn.github.io/gbfx/ to cats.bin")
     parser.add_argument('--icon', dest="icon", required=False, help="Create an gfx icon, requires an input rom specified", metavar="rom")
     args = parser.parse_args(mainargs)
-    if args.endscreen:
+    if args.endscreen2:
+        convert_endscreen2(args.input_file, args.output_file)
+    elif args.endscreen:
         convert_endscreen(args.input_file, args.output_file)
     elif args.icon:
         create_icon(args.input_file, args.output_file, args.icon)
